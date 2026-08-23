@@ -1,0 +1,166 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<title>Ресепшн: смены, спрос, часы работы</title><style>
+*{box-sizing:border-box}
+body{margin:0;font:13px/1.45 -apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f4f6f9;color:#16233a}
+header{background:#1f3864;color:#fff;padding:14px 22px}header h1{margin:0;font-size:18px}
+header .s{font-size:12px;opacity:.8;margin-top:3px}
+.w{padding:16px 22px 50px;max-width:1520px}
+.card{background:#fff;border:1px solid #e2e7ef;border-radius:8px;padding:14px 16px;margin-bottom:14px}
+.card h3{margin:0 0 4px;font-size:14px;color:#1f3864}.card .n{font-size:11.5px;color:#6b7a90;margin:0 0 10px}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{padding:8px 13px;border:1px solid #cfd7e3;background:#fff;border-radius:6px;cursor:pointer;font:600 12px inherit}
+.tabs button.on{background:#1f3864;color:#fff;border-color:#1f3864}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th,td{padding:5px 7px;border:1px solid #e6ebf2;text-align:center;white-space:nowrap}
+th{background:#1f3864;color:#fff;font-size:10.5px;text-transform:uppercase}
+td.n{text-align:left;font-weight:600;background:#f7f9fc}
+.off{background:#fdecea;color:#c0392b;font-weight:600}.lv{background:#eaf6ee;color:#0a7d3f;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:9px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid #e2e7ef;border-radius:8px;padding:10px 12px}
+.kpi .t{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:#6b7a90;font-weight:700}
+.kpi .v{font-size:20px;font-weight:700;margin-top:2px}.kpi .d{font-size:11px;color:#6b7a90}
+.dn{color:#c0392b}.up{color:#0a7d3f}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;margin-top:6px}
+.lg i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px}
+.warn{background:#fff6ec;border-left:3px solid #e08a2e;padding:9px 12px;font-size:12px;border-radius:0 5px 5px 0;margin:9px 0}
+.ok{background:#eef7f1;border-left:3px solid #0a7d3f;padding:9px 12px;font-size:12px;border-radius:0 5px 5px 0;margin:9px 0}
+.zone td{text-align:left;white-space:normal;vertical-align:top}
+</style></head><body>
+<header><h1>Ресепшн: смены против спроса и вопрос ночных часов</h1>
+<div class="s">Спрос — среднее число начинающихся броней по всему клубу, май–август 2026. Смена 9 часов.</div></header>
+<div class="w"><div class="tabs" id="tabs"></div><div id="body"></div></div>
+<script>
+const DEM=[[0.0, 1.5, 0.07, 0.07, 4.43, 0.14, 1.07, 3.36, 0.93, 1.57, 2.93, 1.5, 0.71, 0.93, 0.43, 0.71, 0.36, 3.21, 0.14, 6.0, 0.29, 4.43, 1.71, 4.36, 0.5, 6.79, 0.5, 2.07, 1.79, 3.29, 0.86, 0.43, 0.21, 0.0, 0.0], [0.0, 1.93, 1.43, 1.07, 2.21, 2.64, 0.29, 4.21, 0.21, 3.21, 0.5, 3.0, 0.64, 0.79, 0.43, 0.86, 0.93, 2.64, 0.43, 5.5, 0.43, 5.79, 0.07, 6.43, 0.5, 2.29, 1.21, 4.71, 2.43, 0.79, 3.21, 0.93, 0.14, 0.0, 0.0], [1.07, 1.79, 0.21, 2.29, 0.21, 5.21, 0.07, 0.64, 4.21, 1.29, 1.79, 2.36, 0.71, 2.36, 0.5, 1.43, 0.64, 2.14, 0.57, 6.64, 0.21, 4.79, 1.93, 4.5, 0.57, 6.36, 0.71, 1.86, 4.14, 1.07, 1.0, 0.5, 0.21, 0.0, 0.0], [0.0, 2.0, 0.5, 1.0, 2.71, 1.93, 0.29, 4.21, 0.0, 2.29, 1.0, 2.36, 0.14, 1.64, 0.07, 1.29, 0.64, 2.93, 0.21, 6.57, 0.36, 5.71, 0.14, 6.79, 0.71, 2.43, 0.64, 5.71, 1.21, 1.5, 0.79, 1.5, 0.29, 0.07, 0.0], [0.0, 2.57, 1.21, 1.93, 1.21, 4.14, 0.79, 0.86, 2.57, 0.57, 1.36, 1.43, 1.14, 1.07, 4.29, 1.36, 0.07, 4.93, 1.21, 5.21, 0.29, 4.5, 0.79, 4.86, 0.43, 2.57, 3.43, 1.43, 1.14, 0.93, 0.93, 0.43, 0.0, 0.0, 0.0], [0.0, 2.71, 1.29, 1.21, 1.71, 3.5, 2.0, 2.93, 0.86, 4.07, 0.43, 2.07, 1.71, 2.43, 0.79, 1.36, 0.5, 1.64, 0.36, 1.86, 0.64, 1.43, 0.5, 1.86, 0.93, 1.14, 0.36, 1.5, 0.29, 1.0, 0.29, 0.86, 0.0, 0.0, 0.0], [0.0, 0.86, 3.79, 0.29, 0.5, 0.43, 1.07, 2.36, 0.93, 0.79, 0.5, 1.93, 0.29, 1.57, 0.43, 1.0, 0.07, 3.57, 0.71, 2.0, 0.71, 2.43, 1.36, 1.57, 1.86, 1.64, 1.07, 2.0, 3.07, 1.36, 1.29, 0.21, 0.14, 0.0, 0.0]];const SC={"now": {"name": "Сейчас (факт, 10–16 авг)", "close": 24.0, "note": "Клуб открывается в 06:30, последняя бронь заканчивается в 23:30, фактическое закрытие — 00:00. Faris работает 6 смен в неделю без зарплаты.", "rows": [["Joy", [7, 7, 7, 7, 7, null, 7], ["", "", "", "", "", "ВЫХ", ""]], ["Rafa", [15, null, 10, 10, null, 7, null], ["", "ВЫХ", "", "", "ВЫХ", "", "ВЫХ"]], ["Faris", [12, 12, 12, 12, 12, 12, null], ["", "", "", "", "", "", "ВЫХ"]], ["Vanessa", [null, 15, 15, 15, 14, 14, 12], ["ВЫХ", "", "", "", "", "", ""]], ["Tima", [14, 14, 14, null, null, null, null], ["", "", "", "ВЫХ", "ОТП", "ОТП", "ОТП"]], ["Christine", [null, null, null, null, 15, 15, 15], ["ОТП", "ОТП", "ОТП", "ОТП", "", "", ""]]]}, "gap": {"name": "Что будет: Christine ушла, Faris → маркетинг", "close": 24.0, "note": "Остаются четверо. Faris уходит со стойки — это минус 6 смен в неделю, самый большой блок в расписании. Дыры показаны красным.", "rows": [["Joy", [7, 7, 7, 7, 7, null, 7], ["", "", "", "", "", "ВЫХ", ""]], ["Rafa", [15, null, 10, 15, 15, 7, null], ["", "ВЫХ", "", "", "", "", "ВЫХ"]], ["Vanessa", [null, 15, 15, 14, 14, 14, 12], ["ВЫХ", "", "", "", "", "", ""]], ["Tima", [14, 14, 14, null, null, null, 15], ["", "", "", "ВЫХ", "ВЫХ", "ВЫХ", ""]]]}, "fix": {"name": "Целевое: +1 человек, 4 смены в день", "close": 24.0, "note": "Четыре стартовых времени: 06:30, 09:00, 13:00, 15:00. Открытие закрыто, пересменка уведена из пика, вечер держат двое. Воскресенье — три смены, там спрос ниже всего.", "rows": [["Joy", [6.5, 6.5, 6.5, 6.5, 6.5, 6.5, null], ["", "", "", "", "", "", "ВЫХ"]], ["Новый 1", [9, 9, 9, 9, 9, null, 6.5], ["", "", "", "", "", "ВЫХ", ""]], ["Rafa", [null, null, null, null, 13, 9, 9], ["ВЫХ", "ВЫХ", "ВЫХ", "ВЫХ", "", "", ""]], ["Vanessa", [13, 13, 13, 13, null, 15, 15], ["", "", "", "", "ВЫХ", "", ""]], ["Tima", [15, 15, 15, 15, 15, 13, null], ["", "", "", "", "", "", "ВЫХ"]]]}, "night": {"name": "С ночными: до 02:30, +2 человека", "close": 26.5, "note": "Клуб работает 20 часов. Четвёртая смена 17:30–02:30 закрывает вечер и ночь. Нужны двое новых, а не один: четвёрка оставшихся 20 часов не закрывает.", "rows": [["Joy", [6.5, 6.5, 6.5, 6.5, 6.5, 6.5, null], ["", "", "", "", "", "", "ВЫХ"]], ["Новый 1", [9, 9, 9, 9, 9, null, 6.5], ["", "", "", "", "", "ВЫХ", ""]], ["Rafa", [null, null, null, null, 13, 9, 9], ["ВЫХ", "ВЫХ", "ВЫХ", "ВЫХ", "", "", ""]], ["Vanessa", [13, 13, 13, 13, null, 17.5, 17.5], ["", "", "", "", "ВЫХ", "", ""]], ["Tima", [null, null, null, null, null, 13, 13], ["ВЫХ", "ВЫХ", "ВЫХ", "ВЫХ", "ВЫХ", "", ""]], ["Новый 2", [17.5, 17.5, 17.5, 17.5, 17.5, null, null], ["", "", "", "", "", "ВЫХ", "ВЫХ"]]]}};const PAY={"Joy": 5445, "Rafa": 6050, "Faris": 0, "Vanessa": 4950, "Tima": 2200, "Christine": 5500, "Новый 1": 5200, "Новый 2": 5200};const SHIFT=9.0;
+const DOW=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+const PAL={'Joy':'#1f3864','Rafa':'#2e75b6','Faris':'#e08a2e','Vanessa':'#0a7d3f','Tima':'#7d4f9c',
+           'Christine':'#c0392b','Новый 1':'#8a9bb0','Новый 2':'#c9a227'};
+const H0=13;                                  // 06:30
+let CUR='now';
+const F=(n,d=0)=>n.toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d});
+const lab=i=>{const t=H0+i,h=Math.floor(t/2)%24,m=(t%2)?'30':'00';return String(h).padStart(2,'0')+':'+m;};
+const slotsOf=s=>Math.round(s.close*2)-H0;
+const demAt=(d,i)=>(i<DEM[d].length?(DEM[d][i]||0):0);
+
+function cover(S,day){
+  const n=slotsOf(S),c=new Array(n).fill(0),who=[];
+  S.rows.forEach(([nm,st])=>{const s=st[day];if(s==null)return;
+    const a=Math.round(s*2)-H0,b=a+SHIFT*2;who.push([nm,a,b]);
+    for(let i=Math.max(0,a);i<Math.min(n,b);i++)c[i]++;});
+  return {c,who,n};
+}
+function gantt(S){
+  const nS=slotsOf(S),W=1440,LW=52,RW=8,TOP=22,RH=17,GAP=10;
+  const dayH=RH*S.rows.length+GAP+34,iw=W-LW-RW,cw=iw/nS,H=TOP+dayH*7+10;
+  let g='';
+  for(let i=0;i<=nS;i+=2){const x=LW+cw*i;
+    g+=`<line x1="${x}" y1="${TOP-6}" x2="${x}" y2="${H-14}" stroke="${(H0+i)>=48?'#f7e6e6':'#eef2f7'}"/>`;
+    if(i%4===0)g+=`<text x="${x}" y="${TOP-10}" font-size="9.5" fill="#8a9bb0" text-anchor="middle">${lab(i)}</text>`;}
+  const mx=Math.max(...DEM.flat());
+  for(let d=0;d<7;d++){
+    const y0=TOP+dayH*d,{c,who}=cover(S,d);
+    g+=`<text x="0" y="${y0+12}" font-size="11.5" font-weight="700" fill="#1f3864">${DOW[d]}</text>`;
+    who.forEach(([nm,a,b],k)=>{
+      const x=LW+cw*Math.max(0,a),w=cw*(Math.min(nS,b)-Math.max(0,a)),y=y0+2+RH*k;
+      g+=`<rect x="${x}" y="${y}" width="${w}" height="${RH-3}" rx="3" fill="${PAL[nm]||'#8a9bb0'}" opacity=".9"><title>${nm} ${lab(Math.max(0,a))}–${lab(Math.min(nS,b))}</title></rect>`
+       +`<text x="${x+5}" y="${y+RH-7}" font-size="10" fill="#fff">${nm}</text>`;});
+    const yb=y0+RH*S.rows.length+6,bh=28;
+    for(let i=0;i<nS;i++){
+      const dv=demAt(d,i),x=LW+cw*i,hgt=Math.max(0.6,dv/mx*bh),cc=c[i];
+      g+=`<rect x="${x}" y="${yb+bh-hgt}" width="${cw-.6}" height="${hgt}" fill="#e08a2e" opacity=".55"><title>${lab(i)} спрос ${dv.toFixed(1)}</title></rect>`
+       +`<rect x="${x}" y="${yb+bh+2}" width="${cw-.6}" height="9" fill="${cc===0?'#c0392b':cc===1?'#f0b27a':cc===2?'#9dc3e6':'#1f3864'}"><title>${lab(i)}: ${cc} чел.</title></rect>`;}
+    g+=`<text x="0" y="${yb+bh-2}" font-size="9" fill="#8a9bb0">спрос</text><text x="0" y="${yb+bh+11}" font-size="9" fill="#8a9bb0">люди</text>`;}
+  return `<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
+}
+function grid(S){
+  const body=S.rows.map(([nm,st,o])=>{
+    let n=0,cells='';
+    for(let d=0;d<7;d++){
+      if(st[d]==null){const t=(o&&o[d])||'ВЫХ';cells+=`<td class="${t==='ОТП'?'lv':'off'}">${t}</td>`;}
+      else{n++;const a=st[d],b=a+SHIFT;
+        const fm=x=>String(Math.floor(x)%24).padStart(2,'0')+':'+((x%1)?'30':'00');
+        cells+=`<td>${fm(a)}–${fm(b)}</td>`;}}
+    const hrs=n*SHIFT,pay=PAY[nm]||0;
+    return `<tr><td class="n">${nm}</td>${cells}<td><b>${n}</b></td><td><b>${F(hrs)}</b></td><td>${pay?F(pay):'—'}</td><td>${pay&&hrs?F(pay/(hrs*4.33)):'—'}</td></tr>`;}).join('');
+  const tn=S.rows.reduce((a,[nm,st])=>a+st.filter(x=>x!=null).length,0);
+  const tp=S.rows.reduce((a,[nm])=>a+(PAY[nm]||0),0);
+  return '<table><thead><tr><th>Сотрудник</th>'+DOW.map(d=>`<th>${d}</th>`).join('')
+   +'<th>Смен</th><th>Часов</th><th>Оклад</th><th>AED/час</th></tr></thead><tbody>'+body
+   +`<tr><td class="n"><b>Итого</b></td>${'<td></td>'.repeat(7)}<td><b>${tn}</b></td><td><b>${F(tn*SHIFT)}</b></td><td><b>${F(tp)}</b></td><td><b>${F(tp/(tn*SHIFT*4.33))}</b></td></tr>`
+   +'</tbody></table>';
+}
+function view(){
+  const S=SC[CUR],nS=slotsOf(S);
+  let gaps=0,solo=0,dem=0,over=0;
+  for(let d=0;d<7;d++){const {c}=cover(S,d);
+    for(let i=0;i<nS;i++){const dv=demAt(d,i);dem+=dv;
+      if(c[i]===0)gaps++;if(c[i]===1)solo++;if(c[i]>=3&&dv<1.0)over++;}}
+  const shifts=S.rows.reduce((a,[nm,st])=>a+st.filter(x=>x!=null).length,0);
+  const pay=S.rows.reduce((a,[nm])=>a+(PAY[nm]||0),0);
+  const openH=(S.close-6.5);
+  let h=`<div class="kpis">
+   <div class="kpi"><div class="t">Часы работы клуба</div><div class="v">${F(openH,1)}</div><div class="d">06:30–${String(Math.floor(S.close)%24).padStart(2,'0')}:${(S.close%1)?'30':'00'}</div></div>
+   <div class="kpi"><div class="t">Смен в неделю</div><div class="v">${shifts}</div><div class="d">${F(shifts*SHIFT)} человеко-часов</div></div>
+   <div class="kpi"><div class="t">Часов без единого человека</div><div class="v ${gaps?'dn':'up'}">${F(gaps/2,1)}</div><div class="d">клуб открыт, стойка пуста</div></div>
+   <div class="kpi"><div class="t">Часов в одиночку</div><div class="v">${F(solo/2,1)}</div><div class="d">один на весь клуб</div></div>
+   <div class="kpi"><div class="t">Трое при пустом зале</div><div class="v ${over>10?'dn':''}">${F(over/2,1)}</div><div class="d">3+ чел., менее 1 чек-ина</div></div>
+   <div class="kpi"><div class="t">Фонд окладов ресепшн</div><div class="v">${F(pay)}</div><div class="d">AED/мес</div></div></div>`;
+  h+=`<div class="card"><h3>${S.name}</h3><p class="n">${S.note}</p>
+    <p class="n">Верх — смены. Оранжевая гистограмма — спрос по получасам. Нижняя лента — людей на стойке:
+    <b style="color:#c0392b">красный</b> ноль, <b style="color:#e08a2e">оранжевый</b> один,
+    <b style="color:#2e75b6">голубой</b> двое, <b style="color:#1f3864">тёмный</b> трое и больше.</p>
+    ${gantt(S)}<div class="lg">${S.rows.map(([nm])=>`<span><i style="background:${PAL[nm]}"></i>${nm}</span>`).join('')}</div></div>`;
+  h+=`<div class="card"><h3>Смены и стоимость часа</h3><p class="n">AED/час = оклад / (смен × 9 ч × 4,33 недели). У Faris сейчас нет оклада.</p>${grid(S)}</div>`;
+  return h;
+}
+function render(){
+  document.getElementById('tabs').innerHTML=Object.entries(SC)
+    .map(([k,v])=>`<button class="${k===CUR?'on':''}" onclick="CUR='${k}';render()">${v.name}</button>`).join('');
+  document.getElementById('body').innerHTML=view()+EXTRA;
+}
+const EXTRA=`
+<div class="card"><h3>Ночные часы: что говорят данные</h3>
+<table><thead><tr><th>Стартовый слот</th><th>Броней в 2026</th><th>В месяц</th><th>AED за бронь</th><th>Комментарий</th></tr></thead><tbody>
+<tr><td class="n">20:00–21:00</td><td>1 029</td><td>147</td><td>342</td><td>полноценный прайм</td></tr>
+<tr><td class="n">21:00–22:00</td><td>595</td><td>85</td><td>286</td><td>живой слот, цена уже ниже</td></tr>
+<tr><td class="n">22:00–23:00</td><td>202</td><td>29</td><td>277</td><td>спрос есть, но тонкий</td></tr>
+<tr><td class="n">23:00 и позже</td><td>2</td><td>0,3</td><td>72</td><td>потолок искусственный: клуб закрывается в 23:30</td></tr>
+</tbody></table>
+<div class="ok"><b>Блок после 21:00 приносит около 35 000 AED в месяц</b> — это не мелочь. И в 23:00 почти нет броней не потому, что нет спроса, а потому что нельзя забронировать полтора часа до закрытия.</div>
+<div class="warn"><b>Но спрос падает быстро:</b> 147 броней в 20:00, 85 в 21:00, 29 в 22:00. Экстраполяция даёт 10–15 броней в месяц на слот 23:00 и единицы после полуночи. Ежедневная работа до 02:30 будет держать стойку открытой ради одной-двух броней за ночь.</div>
+<p class="n"><b>Ночь по дням недели, старты после 21:00 в 2026:</b> Вт 5,2 · Пн 5,2 · Чт 4,0 · Пт 3,6 · Ср 3,3 · Вс 2,7 · Сб 1,9 броней в день.
+Понедельник и вторник — самые сильные ночи, суббота самая слабая. Это ровно обратно тому, что подсказывает интуиция.</p>
+</div>
+<div class="card"><h3>Цена вопроса и как я бы это проверял</h3>
+<table><thead><tr><th style="width:230px">Вариант</th><th style="width:120px">Доп. затраты, AED/мес</th><th style="width:130px">Порог окупаемости</th><th>Что с ним не так и что делать</th></tr></thead><tbody>
+<tr><td class="n">Открыть до 02:30 каждый день</td><td>~11 500</td><td>41 корт-час в месяц</td><td>Нужны два человека, а не один: 20 часов работы × 7 дней не закрываются четырьмя. Плюс электричество и охрана. Порог низкий, но платить придётся каждую ночь независимо от того, пришёл кто-то или нет.</td></tr>
+<tr><td class="n">Сдвинуть закрытие на 00:30</td><td>~2 500</td><td>9 корт-часов в месяц</td><td>Открывает слот 23:00, который сейчас физически невозможен. Переработка последней смены на час, без новых людей. Самый дешёвый шаг, и он проверяет гипотезу.</td></tr>
+<tr><td class="n">Ночные турниры по понедельникам и вторникам</td><td>~3 200</td><td>12 корт-часов за вечер</td><td>Оплата двух сотрудников по факту события, а не постоянная смена. Понедельник и вторник — лучшие ночи по данным. Американо 22:00–01:00 на 6 кортах даёт 18 корт-часов за раз.</td></tr>
+</tbody></table>
+<div class="ok"><b>Порядок действий:</b> сначала сдвинуть закрытие на 00:30 и открыть слот 23:00 — это стоит 2 500 в месяц и даёт факт вместо гипотезы. Параллельно 4 ночных турнира. Если слот 23:00 наберёт хотя бы 20 броней в месяц, а турниры соберут людей — тогда нанимать второго человека и открываться до 02:30. Не наоборот.</div>
+</div>
+<div class="card"><h3>Что стоит перевод Faris в маркетинг</h3>
+<table><thead><tr><th style="width:280px">Движение</th><th style="width:130px">AED/мес</th><th>Комментарий</th></tr></thead><tbody>
+<tr><td class="n">Faris → Marketing Manager, оклад</td><td class="dn">+5 000</td><td>сейчас работает бесплатно</td></tr>
+<tr><td class="n">Отказ от аутсорса маркетинга</td><td class="up">−6 500</td><td>среднее по вилке 6–7 тысяч</td></tr>
+<tr><td class="n">Замена его 6 смен на стойке</td><td class="dn">+5 200</td><td>один Front Desk Executive</td></tr>
+<tr><td class="n"><b>Итого</b></td><td class="dn"><b>+3 700</b></td><td>перевод не бесплатный, потому что вы теряете 54 бесплатных человеко-часа в неделю</td></tr>
+</tbody></table>
+<p class="n">Это всё равно правильное решение: маркетолог, который приводит спонсоров, стоит больше, чем интерн за стойкой. Но считать надо честно — «переставить Faris» это не ноль, а 3 700 в месяц, 44 400 в год.
+И вакансию на стойку надо открывать <b>до</b> его перевода, а не после: сейчас на нём держится блок 12:00–21:00 шесть дней в неделю.</p>
+</div>
+<div class="card zone"><h3>Зоны ответственности</h3>
+<p class="n"><b>Владение ≠ исполнение.</b> На смене все делают всё — при одном человеке в зале иначе работа встанет. Но у каждой функции есть один ответственный за результат: он пишет процесс, обучает остальных и отчитывается по своему показателю.</p>
+<table><thead><tr><th style="width:140px">Зона</th><th style="width:130px">Владелец</th><th style="width:190px">Что входит</th><th style="width:150px">Показатель</th><th>Защищённое время</th></tr></thead><tbody>
+<tr><td><b>Ритейл</b></td><td>Vanessa</td><td>закупка, остатки, инвентаризация, витрина, заказы под клиента</td><td>валовая прибыль и оборачиваемость запаса</td><td>4 ч/нед вне стойки</td></tr>
+<tr><td><b>Комьюнити и коммуникации</b></td><td>Community &amp; Events Lead (найм)</td><td>WhatsApp-группы, сообщения разовым клиентам, лист ожидания, отзывы</td><td>возвраты разовых клиентов, заполнение провальных окон</td><td>10 ч/нед, 6 из них вне пика</td></tr>
+<tr><td><b>Турниры и ночные события</b></td><td>Community Lead + Tima</td><td>календарь, регистрации, сетки, призы, партнёры</td><td>вклад события в прибыль</td><td>день события вне смены</td></tr>
+<tr><td><b>Русскоязычное комьюнити</b></td><td>Tima</td><td>свой чат, свои американо, переводы</td><td>активные участники и их брони</td><td>4 ч/нед</td></tr>
+<tr><td><b>Стойка, платежи, качество данных</b></td><td>Rafa</td><td>кассовая дисциплина, заполнение Price и продавца в PAIC</td><td>доля броней с корректной ценой и продавцом</td><td>внутри смены</td></tr>
+<tr><td><b>Расписание смен</b></td><td>Rafa</td><td>ротация, отпуска, подмены, понедельничная выгрузка</td><td>ноль часов без покрытия</td><td>2 ч в понедельник</td></tr>
+<tr><td><b>Маркетинг и спонсоры</b></td><td>Faris</td><td>соцсети, партнёрства, спонсорские пакеты, бриф дизайнеру</td><td>спонсорская выручка, стоимость привлечения</td><td>полная занятость вне стойки</td></tr>
+</tbody></table>
+<p class="n" style="margin-top:9px">Чистая специализация по сменам возможна с восьмого человека — при текущей выручке это примерно 15 000 в месяц сверху и не окупается. До этого различает людей не должность, а зона владения и защищённые часы под неё.</p>
+</div>`;
+render();
+</script></body></html>

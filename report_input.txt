@@ -1,0 +1,30 @@
+# Weekly report — manual sections. Edit this file, then run weekly_report.py
+# Lines starting with # are ignored. Empty sections are allowed.
+
+[DECISIONS]
+# format:  What we decide | Cost | Deadline | What happens without a decision
+Ratify the Baseline Lock (sections B–F) | none | 12 Aug | The whole trial is measured against an unapproved methodology; any day-90 number can be disputed
+Approve one Front Desk Executive hire before Faris moves to Marketing | AED 5,200/month | 15 Aug | Faris covers 6 shifts/week unpaid; without a replacement the rota breaks in the 12:00–21:00 block
+Approve moving closing time to 00:30 | AED 2,500/month | 15 Aug | The 23:00 slot stays physically unbookable; we cannot test late-night demand before September
+
+[DELIVERED]
+Tracking system live: 152k bookings since Oct 2022, daily/weekly/coach views, updated in 15 minutes each Monday
+Baseline Lock drafted and ready for ratification, including a full reconciliation of the two P&L files (AED 225,060 gap closed)
+Reception rota mapped against actual demand: found 3.5 hours/week with the club open and nobody at the desk
+
+[RISKS]
+A/C not fully repaired until end of September — August utilisation is not representative; documented in the Baseline Lock as an exogenous factor
+Coach commission line in the P&L is AED 70,894/month vs AED 52,000 implied by contracted rates — AED 227k/year unexplained; reconciliation requested from Finance
+Christine left and Faris moves to Marketing — reception drops from 28 to 21 shifts/week until a hire is made
+
+[NEXT]
+Ratification letters from CEO and Group CFO on file
+Reception vacancy posted and first interviews done
+Two night americanos scheduled for Mon/Tue to test post-21:00 demand
+
+[STATUS]
+# format: criterion key | status (green/amber/red) | comment
+retention | green | 6 of 6 padel coaches active, no departures
+membership | amber | Feasibility started; software requirements depend on the booking platform decision
+lean | green | No escalations requiring a manager hire
+pnl_pack | amber | First monthly pack due after August close

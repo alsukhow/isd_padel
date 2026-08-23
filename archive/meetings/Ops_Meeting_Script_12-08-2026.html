@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Ops Meeting Script — 12 August 2026</title>
+<style>
+:root{--navy:#16233A;--deep:#1F3864;--teal:#0E7C7B;--amber:#E08A2E;--red:#B3261E;--grn:#0A7D3F;
+       --grey:#6B7280;--line:#D8DDE5;--soft:#F4F6F9}
+*{box-sizing:border-box}
+body{font-family:Calibri,"Segoe UI",Arial,sans-serif;color:#1A1A1A;margin:0;background:#EEF1F5}
+.page{width:210mm;min-height:297mm;margin:0 auto 8mm;background:#fff;padding:14mm 15mm 12mm;
+      box-shadow:0 1px 6px rgba(0,0,0,.12)}
+h1{font-family:Georgia,serif;font-size:23pt;margin:0 0 2mm;color:var(--navy);letter-spacing:-.3px}
+.sub{font-size:10.5pt;color:var(--grey);margin:0 0 5mm}
+h2{font-family:Georgia,serif;font-size:13pt;margin:0;color:var(--navy)}
+.hr{height:3px;background:var(--teal);margin:0 0 5mm;width:100%}
+
+.item{border:1px solid var(--line);border-radius:4px;margin:0 0 4.5mm;overflow:hidden;
+      break-inside:avoid;page-break-inside:avoid}
+table.ih{width:100%;border-collapse:collapse;background:#16233A}
+table.ih td{color:#fff;padding:2.2mm 1mm;vertical-align:middle;border:0}
+table.ih td.no{font-family:Georgia,serif;font-size:13pt;font-weight:bold;color:#7E8CA6;width:9mm;padding-left:4mm}
+table.ih td.ti{font-size:11.5pt;font-weight:bold}
+table.ih td.mn{font-size:8.5pt;color:#B9C4D6;letter-spacing:.5px;white-space:nowrap;text-align:right;padding-right:4mm;width:20mm}
+.ib{padding:3mm 4mm}
+.lbl{font-size:7.8pt;font-weight:bold;letter-spacing:.9px;color:var(--grey);margin:0 0 1mm}
+.say{background:var(--soft);border-left:3px solid var(--teal);padding:2.5mm 3.5mm;margin:0 0 3mm;
+     font-size:9.6pt;line-height:1.45}
+.say p{margin:0 0 2mm}.say p:last-child{margin:0}
+ul{margin:0 0 3mm;padding-left:5mm;font-size:9.4pt;line-height:1.5}
+li{margin:0 0 .8mm}
+.cap{background:#FDF6EC;border:1px solid var(--amber);border-radius:3px;padding:2.5mm 3.5mm;font-size:9pt}
+.cap .lbl{color:#8A4B08}
+.cap table{width:100%;border-collapse:collapse;font-size:8.8pt}
+.cap td{padding:1.2mm 1mm;border-bottom:1px dotted #D7B98C;vertical-align:bottom}
+.cap td:first-child{width:62%}
+.cap td.f{color:var(--grey);font-style:italic}
+b.n{color:var(--navy)}
+.warn{color:var(--red);font-weight:bold}
+
+.brief{background:var(--navy);color:#fff;border-radius:4px;padding:4mm 5mm;margin:0 0 6mm}
+.brief h2{color:#fff;font-size:12.5pt;margin:0 0 1mm}
+.brief .note{font-size:8.3pt;color:#A8B6CC;margin:0 0 3mm;font-style:italic}
+.brief table{width:100%;border-collapse:collapse;font-size:9.1pt}
+.brief th{text-align:left;font-size:8pt;letter-spacing:.7px;color:#A8B6CC;padding:0 0 1.5mm;font-weight:bold}
+.brief td{padding:1.5mm 3mm 1.5mm 0;border-top:1px solid #33415C;vertical-align:top;line-height:1.4}
+.brief td:first-child{width:31%;font-weight:bold;color:#8FD6D3}
+.foot{font-size:8pt;color:var(--grey);font-style:italic;line-height:1.45;margin:5mm 0 0;
+      border-top:1px solid var(--line);padding-top:2.5mm}
+.close{border:2px solid var(--navy);border-radius:4px;padding:3.5mm 4.5mm;margin:2mm 0 0}
+.close .lbl{color:var(--navy)}
+.close p{margin:0;font-size:9.8pt;line-height:1.5}
+@media print{body{background:#fff}.page{box-shadow:none;margin:0;width:auto;min-height:0;padding:10mm 12mm}
+  @page{size:A4;margin:0}}
+</style></head><body>
+
+<div class="page">
+<h1>Weekly Ops Meeting — Reception &amp; Marketing</h1>
+<p class="sub">Wednesday 12 August 2026 · 50 minutes · Chair: Aleksei</p>
+<div class="hr"></div>
+
+<div class="brief">
+  <h2>Before you walk in — what the data already says</h2>
+  <p class="note">For you only. Do not hand this section out. Knowing the answer before you ask it is how you tell a complete answer from a comfortable one.</p>
+  <table>
+    <tr><th>Topic</th><th>What the numbers show</th></tr>
+    <tr><td>Academy is seasonal, and autumn is the whole year</td>
+        <td>The academy earns nothing in July and August — no revenue in any year. It restarts in September and peaks in October. <b>Sep–Nov 2025 = 248,753 AED, which is 93% of everything the academy earned in the entire first half of 2026.</b></td></tr>
+    <tr><td>September has fallen two years running</td>
+        <td>Sep 2024: 77,350 → Sep 2025: 44,699, down 42%. October then peaks: 79,804 → 102,266. Families commit before the school year starts, so the selling window is <b>August</b>. Today is 12 August.</td></tr>
+    <tr><td>You cannot see academy sales at all</td>
+        <td>The booking system holds 5,236 AED of academy revenue for H1 2026 against 268,770 in the P&amp;L — <b>under 2% visibility</b>. And there have been <b>zero academy bookings since 24 July</b>. Whatever is being sold, you are blind to it until the monthly P&amp;L lands.</td></tr>
+    <tr><td>Summer camp is not tracked anywhere</td>
+        <td>No camp booking type exists in the system. Camp revenue most likely lands in <b>Padel Events</b>, which was 20,524 AED in August 2025 and 7,650 in July 2025. Confirm the line before quoting any comparison.</td></tr>
+    <tr><td>Retail is losing spend per visit, not footfall</td>
+        <td>Retail revenue peaked at 75,206 AED in January and is down to 59,012 in June, −22%. On a like-for-like basis <b>spend per booking fell from 49.3 AED in February to 35.9 in June, −27%</b>, while bookings held flat. Footfall is not the problem. Margin also swings hard — 22.1% in April against 39.7% in May.</td></tr>
+    <tr><td>Racket rentals have halved</td>
+        <td>8,429 AED in January down to 4,267 in June, −49%. Near-pure margin and the most natural bridge into a sale.</td></tr>
+    <tr><td>Bookings are still hand-typed</td>
+        <td>77.7% of bookings are entered by staff — about 37 a day. Only 22.3% are self-service.</td></tr>
+  </table>
+</div>
+
+<div class="item">
+  <table class="ih"><tr><td class="no">1</td><td class="ti">The rumour that the club is being sold or closing</td><td class="mn">5 MIN</td></tr></table>
+  <div class="ib">
+    <p class="lbl">SAY</p>
+    <div class="say">
+      <p>“I want to start with something some of you have probably already heard. There are rumours in the market that the club is being sold, or closing. They are not true. We are operating, and we are investing — this month we move to a new booking platform with our own app, and we are recruiting for this desk. Nobody buys software and hires people for a club they are closing.”</p>
+      <p>“I also want to be straight with you about why the rumour has legs, because I think we handed it to people. Several colleagues have left in a short window. Those departures are not connected to each other, and none of them is about the club's future — but from the outside, people leaving looks like a business winding down. So expect the question, and let's all answer it the same way.”</p>
+      <p>“If a member asks you, say this and nothing more: <b>‘The club is not for sale and it is not closing. We're investing — a new booking app this month, and we're hiring. If you'd like more detail I can have Aleksei call you.’</b> Don't speculate, don't offer your own theory, and please don't say ‘I heard that too.’”</p>
+    </div>
+    <p class="lbl">ASK</p>
+    <ul>
+      <li>Who has actually been asked this — by how many members, and in what words?</li>
+      <li>Where are they saying they heard it? A coach, another club, a WhatsApp group, an agent?</li>
+      <li>Has anyone cancelled a package or a membership and given this as the reason?</li>
+    </ul>
+    <div class="cap"><p class="lbl">LEAVES THE ROOM WITH</p><table>
+      <tr><td>Everyone can repeat the one-line answer without reading it</td><td class="f">confirm in the room</td></tr>
+      <tr><td>Every future mention logged in the group: who asked, when, where they heard it</td><td class="f">owner ............ from today</td></tr>
+    </table></div>
+  </div>
+</div>
+
+<div class="item">
+  <table class="ih"><tr><td class="no">2</td><td class="ti">Cover: Tima on leave from tomorrow</td><td class="mn">4 MIN</td></tr></table>
+  <div class="ib">
+    <p class="lbl">SAY</p>
+    <div class="say">
+      <p>“Tima goes on leave from tomorrow. He has earned it — I want him to switch off properly, recharge, and come back with energy. We'll manage while he's away.”</p>
+      <p>“And because we'll manage, let's decide it now rather than let people find out from the rota. His shifts for the next two weeks, name by name, before we move on.”</p>
+    </div>
+    <p class="lbl">ASK</p>
+    <ul>
+      <li>Which of Tima's shifts is uncovered right now, and who takes each one?</li>
+      <li>What does he hold that nobody else does — supplier contacts, the facility checklist, the Russian-speaking members?</li>
+      <li>Is there anything of his that simply pauses for two weeks? Say so out loud, so it isn't discovered as a failure later.</li>
+    </ul>
+    <div class="cap"><p class="lbl">LEAVES THE ROOM WITH</p><table>
+      <tr><td>Named cover for every one of his shifts, two weeks out</td><td class="f">agreed in the room</td></tr>
+      <tr><td>One-page handover from Tima before he goes</td><td class="f">owner Tima · today</td></tr>
+    </table></div>
+  </div>
+</div>
+
+<div class="item">
+  <table class="ih"><tr><td class="no">3</td><td class="ti">What are you hearing from members?</td><td class="mn">7 MIN</td></tr></table>
+  <div class="ib">
+    <p class="lbl">SAY</p>
+    <div class="say">
+      <p>“This is the part of the meeting where I stop talking. You speak to every member who walks in — I don't. So I'm going to go round one by one, and I'd like a real answer rather than ‘all good'.”</p>
+    </div>
+    <p class="lbl">ASK — go person by person, do not let anyone pass</p>
+    <ul>
+      <li>What is the <b>one thing</b> a member asked for this week that we couldn't give them?</li>
+      <li>Think of the last person who walked away without booking. What stopped them — price, time, court, partner, language?</li>
+      <li>Which regular have you not seen in a while? Name them. We'll call them.</li>
+    </ul>
+    <div class="cap"><p class="lbl">LEAVES THE ROOM WITH</p><table>
+      <tr><td>List of unmet requests, written down, carried to next week's meeting</td><td class="f">owner ............</td></tr>
+      <tr><td>Names of lapsed regulars to call back this week</td><td class="f">owner ............ · by Sunday</td></tr>
+    </table></div>
+  </div>
+</div>
+
+<div class="item">
+  <table class="ih"><tr><td class="no">4</td><td class="ti">Summer camp — sales status</td><td class="mn">6 MIN</td></tr></table>
+  <div class="ib">
+    <p class="lbl">SAY</p>
+    <div class="say">
+      <p>“I want the camp numbers, and I want them in the same format every week from now on. Not because I don't trust you — because camp doesn't appear in the booking system at all, so if you don't tell me, I genuinely cannot see it.”</p>
+    </div>
+    <p class="lbl">ASK</p>
+    <ul>
+      <li><b>Places sold to date, and capacity.</b> Total places, sold, remaining, by week of camp.</li>
+      <li><b>Revenue booked</b> versus revenue actually collected — are families paying up front or on arrival?</li>
+      <li>How many of those places are <b>existing academy families</b> and how many are new to the club? New families are the whole point of a camp.</li>
+      <li>How does this compare with the same point last summer? <span class="warn">Careful:</span> confirm which P&amp;L line camp revenue lands in before anyone quotes a comparison — I believe it's Padel Events, not Academy.</li>
+      <li>What is still unsold, and what are we doing about it in the next seven days?</li>
+    </ul>
+    <div class="cap"><p class="lbl">LEAVES THE ROOM WITH</p><table>
+      <tr><td>Weekly camp report: places sold, remaining, collected, new vs existing families</td><td class="f">owner ............ · every Monday</td></tr>
+      <tr><td>Confirmation of which P&amp;L line camp revenue is booked to</td><td class="f">owner ............ · this week</td></tr>
+    </table></div>
+  </div>
+</div>
+</div>
+
+<div class="page">
+<div class="item">
+  <table class="ih"><tr><td class="no">5</td><td class="ti">Academy — when do we start selling the new season?</td><td class="mn">8 MIN</td></tr></table>
+  <div class="ib">
+    <p class="lbl">SAY</p>
+    <div class="say">
+      <p>“This is the most important item today, so I'll give you the numbers first.”</p>
+      <p>“The academy earns nothing in July and August — that's normal, it's the same every year. It restarts in September and peaks in October. <b>Last autumn, September to November, the academy made 248,753 dirhams. That is 93% of what it made in the whole first half of this year.</b> The autumn window isn't a quarter for this product. It's the year.”</p>
+      <p>“And September has gone down two years in a row: 77,350 in 2024, 44,699 in 2025 — down 42%. Families decide before the school year starts, which means the selling window is August. Today is the twelfth.”</p>
+      <p>“So my question isn't ‘when do we start selling.' It's: <b>what is already in market today, and if the answer is nothing, what goes out this week?</b>”</p>
+    </div>
+    <p class="lbl">ASK</p>
+    <ul>
+      <li>Is the <b>price list and programme for the new season signed off</b>? If not, what's blocking it and who unblocks it?</li>
+      <li>Do we have the <b>list of last season's families</b> — every child, parent, contact, and what they were enrolled in? This is the single most valuable asset for the next four weeks.</li>
+      <li>What is our <b>enrolment target</b> for September, in children and in dirhams? Without a number we can't tell in three weeks whether we're winning.</li>
+      <li>What is the <b>first communication</b>, to whom, and on what date? Returning families first, general market second.</li>
+      <li>Who owns enrolment day to day — one name, not a team.</li>
+    </ul>
+    <div class="cap"><p class="lbl">LEAVES THE ROOM WITH</p><table>
+      <tr><td>Date sales open, in the diary before we leave the room</td><td class="f">............ / 08</td></tr>
+      <tr><td>Returning-families list compiled and checked</td><td class="f">owner ............ · by Friday</td></tr>
+      <tr><td>September enrolment target — children and AED</td><td class="f">agreed today</td></tr>
+      <tr><td>First communication drafted and scheduled</td><td class="f">owner ............ · date ............</td></tr>
+    </table></div>
+  </div>
+</div>
+
+<div class="item">
+  <table class="ih"><tr><td class="no">6</td><td class="ti">Retail — how we boost it without spending anything</td><td class="mn">6 MIN</td></tr></table>
+  <div class="ib">
+    <p class="lbl">SAY</p>
+    <div class="say">
+      <p>“Retail. I want to be precise about what the problem is, because it is not the one people usually reach for.”</p>
+      <p>“Revenue peaked in January at 75,000 and it's 59,000 in June — down 22%. But bookings didn't fall. What fell is <b>how much each booking spends: 49 dirhams in February, 36 in June</b>. The same number of people walk past the shop and buy less. That's a counter problem, not a footfall problem, and it means we don't need a marketing budget to fix it — we need to ask.”</p>
+      <p>“Here's the size of it. Getting spend per booking back to <b>45 dirhams — still below February</b> — is worth roughly <b>15,000 dirhams a month of extra revenue at today's volumes, for zero extra cost</b>. Full recovery to the February rate is closer to 22,000. That's the target: spend per visit, not more visitors.”</p>
+      <p>“And racket rentals have halved — 8,400 in January to 4,300 in June. A rental is a conversation with someone who doesn't own a racket. That's the easiest sale in the building and we're having it half as often.”</p>
+    </div>
+    <p class="lbl">ASK</p>
+    <ul>
+      <li><b>What do we actually run out of?</b> Which items were unavailable when someone wanted to buy — grips, overgrips, balls, strings, a specific racket? Out-of-stock is invisible in the numbers and obvious at the counter.</li>
+      <li>What do members ask for that <b>we don't stock at all</b>?</li>
+      <li>When someone rents a racket, <b>does anyone offer to sell them one?</b> If not, why not — is it awkward, is there no offer, or is nobody asking?</li>
+      <li>What is sitting on the shelf that has not moved in three months? Dead stock is cash we already spent.</li>
+      <li>Margin was 22% in April and 40% in May. What happened in April — discounting, a bulk purchase, or something booked oddly?</li>
+      <li>What would you personally change about the shop if it were yours — position, lighting, price tags, what's at eye level?</li>
+    </ul>
+    <div class="cap"><p class="lbl">LEAVES THE ROOM WITH</p><table>
+      <tr><td>Out-of-stock and “we don't have it” log at the counter, from today</td><td class="f">owner ............</td></tr>
+      <tr><td>Every racket rental gets an offer to buy — agreed one-line script</td><td class="f">owner ............ · from today</td></tr>
+      <tr><td>Stock count with age: what has not moved in 90 days</td><td class="f">owner ............ · by Monday</td></tr>
+      <tr><td>Target: spend per booking back to 45 AED, reported weekly</td><td class="f">agreed today</td></tr>
+    </table></div>
+  </div>
+</div>
+
+<div class="item">
+  <table class="ih"><tr><td class="no">7</td><td class="ti">King of the Court — what we do differently on Saturday</td><td class="mn">5 MIN</td></tr></table>
+  <div class="ib">
+    <p class="lbl">SAY</p>
+    <div class="say">
+      <p>“Saturday's King of the Court ran well and 16 players had a good time — thank you for that, the delivery was clean. Three things I want to change, and only one of them is about photos.”</p>
+      <p>“First, we have no pictures at all, so as far as anyone outside the club is concerned it didn't happen. From this Saturday, every activity gets photographed: players during play, and everyone from the semi-finals onward. One person owns the camera, pictures in the marketing group by 22:00 the same night, published Sunday morning.”</p>
+      <p>“Second, sixteen players. I'm not saying that's bad — I'm saying nobody in this room questioned it, including me. I want to know what our capacity was and how sixteen became sixteen.”</p>
+      <p>“Third, and this is the one that costs us most: did we take their contact details?”</p>
+    </div>
+    <p class="lbl">ASK</p>
+    <ul>
+      <li>What was <b>capacity</b> for the format, how many <b>saw</b> the announcement, how many <b>registered</b>, how many <b>turned up</b>? I want the funnel, not the outcome.</li>
+      <li>Do we have the 16 players' contacts and consent to message them? If not, that's a bigger loss than the photos — 16 people who showed up for a format are the list for the next one.</li>
+      <li>What did it cost us in prizes, staff time and court time, and what came back?</li>
+      <li>More activities this week — which, when, and who is announcing them where?</li>
+    </ul>
+    <div class="cap"><p class="lbl">LEAVES THE ROOM WITH</p><table>
+      <tr><td>Named photo owner + 22:00 same-day deadline, standing rule for every activity</td><td class="f">owner ............</td></tr>
+      <tr><td>Contacts of Saturday's 16 players into the CRM / community list</td><td class="f">owner ............ · by Thursday</td></tr>
+      <tr><td>Registration funnel reported for every activity from now on</td><td class="f">owner ............</td></tr>
+    </table></div>
+  </div>
+</div>
+
+<div class="item">
+  <table class="ih"><tr><td class="no">8</td><td class="ti">New booking platform — what changes for you</td><td class="mn">4 MIN</td></tr></table>
+  <div class="ib">
+    <p class="lbl">SAY</p>
+    <div class="say">
+      <p>“This month we move to a new system with its own booking app. Three things you should hear from me directly.”</p>
+      <p>“One: nobody's job is at risk because of it. Two: the point is to move bookings from us typing them in to members doing it themselves — today <b>we type in 77.7% of all bookings, about 37 a day</b>, and every one we move across is time back for you to sell and to look after people at the counter. Three: the switchover will be messy for a couple of weeks, and I'd rather you tell me what's broken than work around it quietly.”</p>
+    </div>
+    <p class="lbl">ASK</p>
+    <ul>
+      <li>What do you each need in order to be confident on day one — training, a cheat sheet, someone on site?</li>
+      <li>Which member groups will struggle with an app, and how do we handle them by hand?</li>
+      <li>What must not be lost in the move — recurring bookings, packages, credits, discount programmes?</li>
+    </ul>
+    <div class="cap"><p class="lbl">LEAVES THE ROOM WITH</p><table>
+      <tr><td>Go-live date communicated to the team</td><td class="f">date ............</td></tr>
+      <tr><td>Full export of the old system, including cancellations, taken before switch-off</td><td class="f">owner Aleksei · before go-live</td></tr>
+      <tr><td>Training session booked for the desk</td><td class="f">owner ............ · date ............</td></tr>
+    </table></div>
+  </div>
+</div>
+
+<div class="item">
+  <table class="ih"><tr><td class="no">9</td><td class="ti">WhatsApp Community</td><td class="mn">3 MIN</td></tr></table>
+  <div class="ib">
+    <p class="lbl">SAY</p>
+    <div class="say">
+      <p>“Good work getting all the chats into one Community — that's a real asset, not just tidiness. It means we can now speak to one segment at a time instead of shouting at everybody. Three things, and the first one is urgent.”</p>
+      <p>“<b>Who are the admins on each group?</b> I need the list today. If anyone who is leaving holds admin rights, we transfer them before their last day. Losing control of our own member channels on somebody's final afternoon is not a mistake we get to make twice.”</p>
+      <p>“Second, member count per group — I want it weekly, because it's something we can grow. Third, marketing: consistent naming across every group, and images that make the group obvious at a glance — pink for the ladies' groups, and so on. That's a short job, not a project.”</p>
+    </div>
+    <div class="cap"><p class="lbl">LEAVES THE ROOM WITH</p><table>
+      <tr><td>Admin list for every group, and rights transferred off anyone leaving</td><td class="f">owner ............ · today</td></tr>
+      <tr><td>Member count per group, reported weekly</td><td class="f">owner ............</td></tr>
+      <tr><td>Naming and images standardised across all groups</td><td class="f">owner ............ · by Thursday</td></tr>
+    </table></div>
+  </div>
+</div>
+
+<div class="close">
+  <p class="lbl">HOW TO CLOSE</p>
+  <p>“One rule from today onward: <b>every item leaves this room with a name and a date.</b> If it has neither, we didn't decide anything — we just talked about it. I'll send the list of names and dates within the hour, and we start next week by checking it.”</p>
+</div>
+
+<p class="foot">Sources — academy and events revenue: unit P&amp;L by month, 2024 to June 2026. Booking-system figures: PAIC data to 6 August 2026, padel courts only, revenue net of 5% VAT. Academy visibility gap: 5,236 AED recorded in the booking system for January–June 2026 against 268,770 in the P&amp;L. Retail and racket-rental figures: unit P&amp;L by month. Spend per booking uses PAIC booking counts only, from November 2025 onward, so it is not compared across the Playtomic source boundary. Camp revenue line is an inference from the seasonal pattern in Padel Events and needs confirming before it is quoted to anyone.</p>
+</div>
+</body></html>
